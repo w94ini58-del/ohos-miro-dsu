@@ -21,14 +21,14 @@ jobs:
       - name: build aarch64 static binaries
         run: make CROSS=aarch64-linux-gnu-
 
-      - name: verify artifact
+      - name: verify artifacts
         run: |
-          file out/drm_probe
-          aarch64-linux-gnu-readelf -d out/drm_probe | head -5 || true
+          file out/*
+          for f in out/*; do echo "== $f"; aarch64-linux-gnu-readelf -d "$f" | head -3 || true; done
           ls -l out/
 
       - uses: actions/upload-artifact@v4
         with:
-          name: drm_probe-aarch64
-          path: out/drm_probe
+          name: probe-aarch64
+          path: out/
           if-no-files-found: error
