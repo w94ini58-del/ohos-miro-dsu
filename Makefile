@@ -4,7 +4,7 @@ CC := $(CROSS)gcc
 CFLAGS ?= -O2 -Wall -Wextra -Iinclude -I/usr/include/libdrm -I/usr/include
 LDFLAGS ?= -static
 
-BINS := out/drm_probe out/env_probe out/oh-ns-launch
+BINS := out/drm_probe out/env_probe out/evdev_probe out/oh-ns-launch
 
 all: $(BINS)
 
@@ -13,6 +13,10 @@ out/drm_probe: probe/drm_probe.c
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $<
 
 out/env_probe: probe/env_probe.c
+	@mkdir -p out
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $<
+
+out/evdev_probe: probe/evdev_probe.c
 	@mkdir -p out
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $<
 
